@@ -94,7 +94,7 @@
     if (!salaryOk) { hardFails++; }
     row(cs, salaryOk, '<strong>Basic salary of at least AED 30,000 a month.</strong> ' +
       (salaryOk ? 'Your basic is ' + aed(d.salary) + '.'
-        : 'Your basic is ' + aed(d.salary) + ', which is ' + aed(SALARY_FLOOR - d.salary) + ' short. Allowances of ' + aed(d.allowances) + ' cannot close the gap since January 2025.'));
+        : 'Your basic is ' + aed(d.salary) + ', which is ' + aed(SALARY_FLOOR - d.salary) + ' short. Allowances of ' + aed(d.allowances) + ' generally do not close the gap: since January 2025 the file is assessed on basic pay.'));
 
     var licenceOk = d.licence !== 'missing';
     if (!licenceOk) { hardFails++; }

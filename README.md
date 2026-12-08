@@ -19,9 +19,12 @@ Live URL once deployed: **https://uae-desk.github.io/uae-tools/**
 | `404.html` | Not-found page |
 | `robots.txt`, `sitemap.xml` | Crawling and indexing |
 | `assets/style.css`, `assets/site.js` | Shared styling and navigation |
+| `assets/fonts/inter-*-var.woff2` | Self-hosted Inter (SIL OFL 1.1, licence in the same folder) — no third-party font requests |
 | `assets/gratuity.js`, `assets/golden-visa.js`, `assets/tolls.js`, `assets/contact.js` | Calculator logic, one file per tool |
 
 No build step, no dependencies, no external fonts or CDNs. Everything is plain HTML, CSS and JavaScript.
+
+`test-calculators.py` runs the three calculator scripts headlessly (needs `pip install quickjs`) and checks the arithmetic against hand-computed values: `python3 test-calculators.py`.
 
 ## Run locally
 
@@ -45,9 +48,9 @@ Then in the repository: **Settings → Pages → Build and deployment → Source
 
 ## AdSense checklist
 
-1. Site live and indexable (it is: `robots.txt` allows everything, `sitemap.xml` lists all pages).
-2. Submit `https://uae-desk.github.io/uae-tools/sitemap.xml` in Google Search Console and verify the domain/prefixed property.
-3. Apply at AdSense with the site URL; add the AdSense verification snippet to `<head>` of `index.html` when issued.
+1. Site live and indexable. Note that on a GitHub Pages *project* path, `/uae-tools/robots.txt` is not the domain's root robots.txt, so crawlers will not read it — submit the sitemap in Search Console instead, and add a root `robots.txt` only if the site moves to a custom domain.
+2. Submit `https://uae-desk.github.io/uae-tools/sitemap.xml` in Google Search Console and verify the URL-prefix property.
+3. Apply at AdSense with the site URL; add the AdSense verification snippet to `<head>` of `index.html` when issued. A `*.github.io` subdomain can be approved, but a custom domain (with the same pages) is reviewed more reliably and gives a root `robots.txt` and `ads.txt`.
 4. After approval, create `ads.txt` at the site root with the line AdSense provides (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`) — without it, revenue is at risk.
 5. Insert ad units between the calculator and the article body on each tool page, and after the FAQ. Do not place ads inside the calculator panels, and keep the layout stable so the CLS score does not drop.
 6. Add a consent message (AdSense's own GDPR/EEA message is enough) before ads are served in the EEA/UK.
