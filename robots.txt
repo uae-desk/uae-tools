@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# No crawling restrictions. Images and CSS are served from this path.
+Sitemap: https://uae-desk.github.io/uae-tools/sitemap.xml
